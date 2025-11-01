@@ -15,11 +15,14 @@ export function sortIngredients(ingredients){
     return [...ingredients].sort(compareIngredientsCB);
 }
 
-/* export */ function isKnownTypeCB(type){
-    // don't forget the return keyword (goes for all functions below)
+export function isKnownTypeCB(type){
+    return type === "starter" || type === "main course" || type === "dessert";
 }
 
 export function dishType(dish){
+    if (!dish.dishTypes) return "";
+    const knownType = dish.dishTypes.find(isKnownTypeCB);
+    return knownType ? knownType : "";
 }
 
 /* export */ function compareDishesCB(dishA, dishB){
