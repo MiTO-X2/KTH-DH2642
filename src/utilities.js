@@ -25,11 +25,23 @@ export function dishType(dish){
     return knownType ? knownType : "";
 }
 
-/* export */ function compareDishesCB(dishA, dishB){
+export function compareDishesCB(dishA, dishB){
+    const typeOrder = {
+        "": 0,
+        "starter": 1,
+        "main course": 2,
+        "dessert": 3
+    };
+
+    const typeA = dishType(dishA);
+    const typeB = dishType(dishB);
+
+    return typeOrder[typeA] - typeOrder[typeB];
 }
 
 
 export function sortDishes(dishes){
+    return [...dishes].sort(compareDishesCB);
 }
 
 /*export */ function menuPrice(dishesArray){
