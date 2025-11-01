@@ -1,7 +1,9 @@
 import "/src/teacherFetch.js"; // protection against fetch() in infinite loops
 import { reactive } from "vue";
+import { model } from "/src/DinnerModel.js";
 
-export const reactiveModel="make a reactive object out of the model exported from DinnerModel";
+// Make the model reactive so Vue tracks property reads/writes
+export const reactiveModel = reactive(model);
 
 
 
@@ -14,4 +16,4 @@ window.myModel= reactiveModel;
 import {dishesConst} from "/src/dishesConst.js";
 window.dishesConst= dishesConst;
 
-//myModel.addToMenu(dishesConst[2]); //You can test with more/different dishes
+// myModel.addToMenu(dishesConst[2]); //You can test with more/different dishes
