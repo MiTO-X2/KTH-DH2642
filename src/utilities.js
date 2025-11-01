@@ -44,8 +44,12 @@ export function sortDishes(dishes){
     return [...dishes].sort(compareDishesCB);
 }
 
-/*export */ function menuPrice(dishesArray){
- 
+export function menuPrice(dishesArray){
+    function addDishPriceCB(total, dish){
+        return total + dish.pricePerServing;
+    }
+
+    return dishesArray.reduce(addDishPriceCB, 0);
 }
 
 /* 
