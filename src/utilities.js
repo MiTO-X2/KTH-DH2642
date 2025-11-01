@@ -1,10 +1,18 @@
 /* uncomment the export below to enable the 1.1.2 test suite! */
-/* export */ function compareIngredientsCB(ingredientA, ingredientB){
-    return // TODO
+export function compareIngredientsCB(ingredientA, ingredientB){
+    if(ingredientA.aisle > ingredientB.aisle)
+        {return 1;}
+    else if(ingredientA.aisle < ingredientB.aisle)
+        {return -1;}
+    else if(ingredientA.aisle === ingredientB.aisle && ingredientA.name > ingredientB.name)
+        {return 1;}
+    else if(ingredientA.aisle === ingredientB.aisle && ingredientA.name < ingredientB.name)
+        {return -1;}
+    return 0;
 }
 
 export function sortIngredients(ingredients){
-    return // TODO
+    return [...ingredients].sort(compareIngredientsCB);
 }
 
 /* export */ function isKnownTypeCB(type){
