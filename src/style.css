@@ -2,3 +2,7 @@
 .debug {
     border-style:solid;
 }
+
+.alignRight {
+  text-align: right;
+}
