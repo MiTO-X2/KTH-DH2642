@@ -41,12 +41,12 @@ export function SidebarView(props){
     function dishRowCB(dish) {
         function removeDishACB() {
             console.log("Remove dish clicked:", dish.title, "removed");
-            props.onRemoveDish(dish);
+            props.onDishRemove(dish);
         }
 
         function dishLinkACB() {
             console.log("Dish link clicked:", dish.title, "(id:", dish.id, ") selected");
-            props.onDishChosen(dish);
+            props.onDishInterest(dish);
         }
 
         return (
