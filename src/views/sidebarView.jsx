@@ -4,11 +4,21 @@ import "/src/style.css";
 export function SidebarView(props){
     const total = menuPrice(props.dishes) * props.number;
 
+    function minusButtonACB() {
+        console.log("Minus button clicked. Current number of guests:", props.number - 1);
+        props.onNumberChange(props.number - 1); // fire custom event
+    }
+
+    function plusButtonACB() {
+        console.log("Plus button clicked. Current number of guests:", props.number + 1);
+        props.onNumberChange(props.number + 1); // fire custom event
+    }
+
     return (
         <div>
-            <button disabled={props.number === 1}>-</button>
+            <button onClick={minusButtonACB} disabled={props.number === 1}>-</button>
             {props.number}
-            <button>+</button>
+            <button onClick={plusButtonACB}>+</button>
 
             <table>
                 <tbody>
@@ -29,13 +39,23 @@ export function SidebarView(props){
 
     // Callback for mapping each dish
     function dishRowCB(dish) {
+        function removeDishACB() {
+            console.log("Remove dish clicked:", dish.title, "removed");
+            props.onRemoveDish(dish);
+        }
+
+        function dishLinkACB() {
+            console.log("Dish link clicked:", dish.title, "(id:", dish.id, ") selected");
+            props.onDishChosen(dish);
+        }
+
         return (
             <tr key={dish.id}>
                 <td>
-                    <button>x</button>
+                    <button onClick={removeDishACB}>x</button>
                 </td>
                 <td>
-                    <a href="#">{dish.title}</a>
+                    <a href="#" onClick={dishLinkACB}>{dish.title}</a>
                 </td>
                 <td>{dishType(dish)}</td>
                 <td className="alignRight">
