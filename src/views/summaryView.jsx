@@ -12,7 +12,7 @@ export function SummaryView(props){
               <table>
                 <thead>
                   <tr>
-                    <th>Ingredients</th>
+                    <th>Ingredient</th>
                     <th>Aisle</th>
                     <th>Quantity</th>
                     <th>unit</th>
