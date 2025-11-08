@@ -1,16 +1,19 @@
 export function SearchFormView(props) {
     // Event handler for text input change
     function handleTextChangeACB(evt) {
+        console.log("Search text changed to:", evt.target.value);
         props.onTextChange(evt.target.value); // custom event "text-change"
     }
 
     // Event handler for select change
     function handleTypeChangeACB(evt) {
+        console.log("Dish type changed to:", evt.target.value);
         props.onTypeChange(evt.target.value); // custom event "type-change"
     }
 
     // Event handler for search button
     function handleSearchClickACB() {
+        console.log("Search button clicked. Triggering search...");
         props.onSearchClick(); // custom event "search-click"
     }
 

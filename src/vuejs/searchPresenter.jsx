@@ -14,8 +14,8 @@ export function Search(props) {
         if (data) {
             // Pass the search results to SearchResultsView
             return <SearchResultsView 
-                        searchResults={data} 
-                        onDishClick={handleDishClickACB}
+                    searchResults={data} 
+                    onDishClick={handleDishClickACB}
                     />;
         } else {
             // Pass promise and error props to SuspenseView
@@ -33,10 +33,7 @@ export function Search(props) {
     }
 
     function handleSearchClickACB() {
-        props.model.doSearch({ 
-            query: props.model.searchParams.query, 
-            type: props.model.searchParams.type 
-        });
+        props.model.doSearch(props.model.searchParams);
     }
 
     return (

@@ -6,9 +6,10 @@ export function SearchResultsView(props) {
             {props.searchResults.map(renderDishCB)}
         </div>
     );
-    
+
     function renderDishCB(dish) {
         function handleClickACB() {
+            console.log("Search result clicked:", dish.title, "(id:", dish.id, ")");
             props.onDishClick(dish);
         }
 

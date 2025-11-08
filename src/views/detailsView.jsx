@@ -1,6 +1,7 @@
 export function DetailsView(props) {
     // Add to menu handler fires a custom event if provided
     function handleAddToMenuACB() {
+        console.log("Add to menu clicked for dish:", props.dishData.title, "(id:", props.dishData.id, ")");
         props.onAddToMenu();
     }
 
