@@ -1,5 +1,5 @@
 import "/src/teacherFetch.js"; // protection against fetch() in infinite loops
-import { reactive } from "vue";
+import { reactive, watch } from "vue";
 import { model } from "/src/DinnerModel.js";
 
 // Make the model reactive so Vue tracks property reads/writes
@@ -7,6 +7,20 @@ export const reactiveModel = reactive(model);
 
 // Perform an initial search with default search parameters
 reactiveModel.doSearch({});
+
+
+// ACB1: return the reactive property to watch
+function getCurrentDishIdACB() {
+    return reactiveModel.currentDishId;
+}
+
+// ACB2: call the side effect when it changes
+function currentDishSideEffectACB() {
+    reactiveModel.currentDishEffect();
+}
+
+// Watch currentDishId for changes
+watch(getCurrentDishIdACB, currentDishSideEffectACB);
 
 
 // ------ for Lab debug purposes ----------

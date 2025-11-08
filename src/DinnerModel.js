@@ -4,6 +4,7 @@
 */
 import { searchDishes } from "./dishSource.js";
 import { resolvePromise } from "./resolvePromise.js";
+import { getDishDetails } from "/src/dishSource.js";
 
 export const model = {  
     numberOfGuests: 2,
@@ -11,6 +12,7 @@ export const model = {
     currentDishId: null,            // null means "intentionally empty"
     searchParams: {},               // Stores the search query and type
     searchResultsPromiseState: {},  // Stores the promise state object for a search.
+    currentDishPromiseState: {},    // The promise state object for the currently selected dish
 
     setCurrentDishId(dishId){
         this.currentDishId= dishId;
@@ -57,6 +59,21 @@ export const model = {
         // Handles race conditions automatically
         resolvePromise(prms, this.searchResultsPromiseState);
     }, 
+
+    currentDishEffect() {
+        // Do nothing if no current dish is selected
+        if (!this.currentDishId) {
+            // reset promise state completely
+            this.currentDishPromiseState = {};
+            return;
+        }
+
+        // Use resolvePromise to fetch the dish details and store in currentDishPromiseState
+        resolvePromise(
+            getDishDetails(this.currentDishId), // API call returns a promise to the dish details
+            this.currentDishPromiseState          // Store result/error here
+        );
+    },
 
     // more methods will be added here, don't forget to separate them with comma!
 };
