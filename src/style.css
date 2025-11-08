@@ -6,3 +6,12 @@
 .alignRight {
   text-align: right;
 }
+
+/* Search results styling */
+.searchResultItem {
+    display: inline-block;      /* align items horizontally */
+    text-align: center;         /* center image and title */
+    width: 150px;               /* fixed column width */
+    margin: 5px;                /* spacing between dishes */
+    vertical-align: top;        /* align top of images */
+}
