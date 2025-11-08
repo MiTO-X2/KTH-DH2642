@@ -5,7 +5,8 @@ import { model } from "/src/DinnerModel.js";
 // Make the model reactive so Vue tracks property reads/writes
 export const reactiveModel = reactive(model);
 
-
+// Perform an initial search with default search parameters
+reactiveModel.doSearch({});
 
 
 // ------ for Lab debug purposes ----------

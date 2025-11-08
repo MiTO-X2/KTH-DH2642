@@ -2,10 +2,15 @@
    The Model keeps the state of the application (Application State). 
    It is an abstract object, i.e. it knows nothing about graphics and interaction.
 */
+import { searchDishes } from "./dishSource.js";
+import { resolvePromise } from "./resolvePromise.js";
+
 export const model = {  
     numberOfGuests: 2,
     dishes: [],
-    currentDishId: null,  // null means "intentionally empty"
+    currentDishId: null,            // null means "intentionally empty"
+    searchParams: {},               // Stores the search query and type
+    searchResultsPromiseState: {},  // Stores the promise state object for a search.
 
     setCurrentDishId(dishId){
         this.currentDishId= dishId;
@@ -32,7 +37,27 @@ export const model = {
         this.dishes= this.dishes.filter(shouldWeKeepDishCB);
     },
     
- 
+    setSearchQuery(query) {
+        // Updates the query property of searchParams
+        this.searchParams.query = query;
+    },
+
+    setSearchType(type) {
+        // Updates the type property of searchParams
+        this.searchParams.type = type;
+    },
+
+    doSearch(params) {
+        // searchDishes(params) returns a promise for an array of dishes
+        const prms = searchDishes(params);
+
+        // Stores the promise in the state object
+        // Updates data when the promise resolves
+        // Updates error if the promise rejects
+        // Handles race conditions automatically
+        resolvePromise(prms, this.searchResultsPromiseState);
+    }, 
+
     // more methods will be added here, don't forget to separate them with comma!
 };
 
