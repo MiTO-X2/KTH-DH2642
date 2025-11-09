@@ -15,3 +15,94 @@
     margin: 5px;                /* spacing between dishes */
     vertical-align: top;        /* align top of images */
 }
+
+/* Position search bar, select, and button in one row */
+.searchFormContainer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+/* Input styling */
+.searchInput {
+    padding: 5px;
+    width: 200px;
+}
+
+/* Select styling */
+.searchSelect {
+    padding: 5px;
+    cursor: pointer;
+}
+
+/* Search button styling */
+.searchButton {
+    padding: 5px 12px;
+    cursor: pointer;
+}
+
+/* Results grid box area */
+.searchResultsContainer {
+    border: 2px solid;
+    padding: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+/* Details View Styles */
+.detailsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 16px;
+    max-width: 450px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: white;
+}
+
+/* Title */
+.detailsTitle {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+/* Image styling */
+.detailsImage {
+    width: 60%;
+    height: auto;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+/* Price section */
+.priceBox {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 1rem;
+    padding: 8px 0;
+}
+
+/* Ingredients & Instructions sections */
+.ingredientsBox,
+.instructionsBox {
+    padding: 10px;
+    background: #fafafa;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+/* Buttons row */
+.detailsButtonsRow {
+    display: flex;
+    gap: 12px;
+}
+
+.detailsButtonsRow button {
+    cursor: pointer;
+    padding: 5px 14px;
+}

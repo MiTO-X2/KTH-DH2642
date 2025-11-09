@@ -1,3 +1,5 @@
+import "../style.css";
+
 export function SearchFormView(props) {
     // Event handler for text input change
     function handleTextChangeACB(evt) {
@@ -18,19 +20,21 @@ export function SearchFormView(props) {
     }
 
     return (
-        <div>
+        <div className="searchFormContainer">
             <input 
                 type="text" 
                 value={props.text || ""}   // fallback to empty string
                 onChange={handleTextChangeACB}
+                placeholder="Search..."
+                className="searchInput"
             />
 
-            <select value={props.type || ""} onChange={handleTypeChangeACB}>
+            <select value={props.type || ""} onChange={handleTypeChangeACB} className="searchSelect">
                 <option value="">Choose:</option>
                 {props.dishTypeOptions.map(renderOptionCB)}
             </select>
 
-            <button onClick={handleSearchClickACB}>Search!</button>
+            <button onClick={handleSearchClickACB} className="searchButton">Search!</button>
         </div>
     );
 

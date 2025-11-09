@@ -2,7 +2,7 @@ import "../style.css";
 
 export function SearchResultsView(props) {
     return (
-        <div>
+        <div className="searchResultsContainer">
             {props.searchResults.map(renderDishCB)}
         </div>
     );

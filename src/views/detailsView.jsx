@@ -1,3 +1,5 @@
+import "../style.css";
+
 export function DetailsView(props) {
     // Add to menu handler fires a custom event if provided
     function handleAddToMenuACB() {
@@ -6,45 +8,50 @@ export function DetailsView(props) {
     }
 
     return (
-        <div className="detailsView">
-            <h2>{props.dishData.title}</h2>
+        <div className="detailsContainer">
+            <div className="detailsButtonsRow">
+                <button onClick={handleAddToMenuACB} disabled={props.isDishInMenu}>
+                    Add to menu!
+                </button>
+                <button>Cancel</button>
+            </div>
 
-            <img src={props.dishData.image} alt={props.dishData.title} height={200} />
+            <h2 className="detailsTitle">{props.dishData.title}</h2>
 
-            <p>Price per person: {props.dishData.pricePerServing.toFixed(2)}</p>
-            <p>Total for {props.guests} guests: {(props.dishData.pricePerServing * props.guests).toFixed(2)}</p>
+            <img 
+                src={props.dishData.image} 
+                alt={props.dishData.title} 
+                className="detailsImage"
+            />
 
-            <h3>Ingredients</h3>
-            <ul>
+            <div className="priceBox">
+                <div>Price: {props.dishData.pricePerServing}</div>
+                <div>for {props.guests} guests: {props.dishData.pricePerServing * props.guests}</div>
+            </div>
+
+            <div className="ingredientsBox">
                 {props.dishData.extendedIngredients.map(renderIngredientCB)}
-            </ul>
+            </div>
 
-            <h3>Instructions</h3>
-            <p>{props.dishData.instructions}</p>
+            <div className="instructionsBox">
+                {props.dishData.instructions}
+            </div>
 
-            {props.dishData.sourceUrl && (
-                <p>
-                    <a href={props.dishData.sourceUrl} target="_blank" rel="noreferrer">
-                        View full recipe
-                    </a>
-                </p>
-            )}
+            <div>
+                <a href={props.dishData.sourceUrl} target="_blank">
+                    More information
+                </a>
+            </div>
 
-            {/* Always render "Add to menu" text, disable if already in menu */}
-            <button onClick={handleAddToMenuACB} disabled={props.isDishInMenu}>
-                Add to menu
-            </button>
-
-            <button>Cancel</button>
         </div>
     );
 
     // Callback for rendering each ingredient
     function renderIngredientCB(ingredient) {
         return (
-            <li key={ingredient.id}>
+            <div key={ingredient.id}>
                 {ingredient.name}: {ingredient.amount} {ingredient.unit}
-            </li>
+            </div>
         );
     }
 }
