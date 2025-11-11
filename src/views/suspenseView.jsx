@@ -1,14 +1,12 @@
 export function SuspenseView(props) {
-    const { promise, error } = props;
-
     // Case 1: No promise
-    if (!promise) {
+    if (!props.promise) {
         return <span>no data</span>;
     }
 
     // Case 2: Promise exists but has an error
-    if (error) {
-        return <span>{error.toString()}</span>;
+    if (props.error) {
+        return <span>{props.error.toString()}</span>;
     }
 
     // Case 3: Promise exists and is pending (no error yet)

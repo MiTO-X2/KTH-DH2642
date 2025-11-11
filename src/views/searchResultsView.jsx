@@ -8,7 +8,7 @@ export function SearchResultsView(props) {
     );
 
     function renderDishCB(dish) {
-        function handleClickACB() {
+        function handleDishClickACB() {
             console.log("Search result clicked:", dish.title, "(id:", dish.id, ")");
             props.onDishClick(dish);
         }
@@ -17,7 +17,7 @@ export function SearchResultsView(props) {
             <span
                 key={dish.id}
                 className="searchResultItem"
-                onClick={handleClickACB}
+                onClick={handleDishClickACB}
             >
                 <img src={dish.image} alt={dish.title} height={100} />
                 <div>{dish.title}</div>
