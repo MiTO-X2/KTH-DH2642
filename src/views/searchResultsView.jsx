@@ -11,6 +11,7 @@ export function SearchResultsView(props) {
         function handleDishClickACB() {
             console.log("Search result clicked:", dish.title, "(id:", dish.id, ")");
             props.onDishClick(dish);
+            window.location.hash = "#/details"; // navigate to details view
         }
 
         return (

@@ -55,7 +55,7 @@ export function SidebarView(props){
                     <button onClick={removeDishACB}>x</button>
                 </td>
                 <td>
-                    <a href="#" onClick={dishLinkACB}>{dish.title}</a>
+                    <a href="#/details" onClick={dishLinkACB}>{dish.title}</a>
                 </td>
                 <td>{dishType(dish)}</td>
                 <td className="alignRight">

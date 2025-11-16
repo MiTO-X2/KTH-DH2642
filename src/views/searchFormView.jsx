@@ -19,6 +19,12 @@ export function SearchFormView(props) {
         props.onSearchClick(); // custom event "search-click"
     }
 
+    // Event handler for Summary button
+    function handleSummaryClickACB() {
+        console.log("Summary button clicked. Navigating to Summary view.");
+        window.location.hash = "#/summary"; // navigate to summary
+    }
+
     return (
         <div className="searchFormContainer">
             <input 
@@ -35,6 +41,7 @@ export function SearchFormView(props) {
             </select>
 
             <button onClick={handleSearchClickACB} className="searchButton">Search!</button>
+            <button onClick={handleSummaryClickACB} className="searchButton">Summary</button>
         </div>
     );
 

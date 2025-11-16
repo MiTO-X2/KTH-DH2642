@@ -4,10 +4,22 @@ import "/src/style.css"
 
 /* Functional JSX component. Name must start with capital letter */
 export function SummaryView(props){
+    function handleBackToSearchACB() {
+      window.location.hash = "#/search";
+  }
+
     return (
             <div className="debug">
               
               Summary for <span title="nr guests">{props.people}</span> {props.people === 1 ? "person" : "persons"}:
+
+              {/* Back to Search button */}
+              <button 
+                  style={{ float: "right" }} 
+                  onClick={handleBackToSearchACB}
+              >
+                  Back to Search
+              </button>
 
               <table>
                 <thead>

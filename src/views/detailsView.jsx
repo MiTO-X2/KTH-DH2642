@@ -5,15 +5,22 @@ export function DetailsView(props) {
     function handleAddToMenuACB() {
         console.log("Add to menu clicked for dish:", props.dishData.title, "(id:", props.dishData.id, ")");
         props.onAddToMenu();
+        window.location.hash = "#/search";  // navigate after adding
+    }
+
+    function handleCancelACB() {
+        window.location.hash = "#/search";
     }
 
     return (
         <div className="detailsContainer">
             <div className="detailsButtonsRow">
                 <button onClick={handleAddToMenuACB} disabled={props.isDishInMenu}>
-                    Add to menu!
+                    Add to menu
                 </button>
-                <button>Cancel</button>
+                <button onClick={handleCancelACB}>
+                    Cancel
+                </button>
             </div>
 
             <h2 className="detailsTitle">{props.dishData.title}</h2>
