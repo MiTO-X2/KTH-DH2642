@@ -1,6 +1,15 @@
 import "../style.css";
 
 export function SearchResultsView(props) {
+    if (props.searchResults.length === 0) {
+        return (
+            <div className="noResultsMessage">
+                ❌ No dishes found.<br/>
+                Try another search or dish type.
+            </div>
+        );
+    }
+    
     return (
         <div className="searchResultsContainer">
             {props.searchResults.map(renderDishCB)}

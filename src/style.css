@@ -49,7 +49,23 @@
     width: 150px;               /* fixed column width */
     margin: 5px;                /* spacing between dishes */
     vertical-align: top;        /* align top of images */
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    cursor: pointer;       /* <-- KEY */
 }
+
+.searchResultItem:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    background-color: #f5f5f5;
+}
+
+.noResultsMessage {
+    text-align: center;
+    margin-top: 20px;
+    color: #555;
+    font-size: 1.1em;
+}
+
 
 /* Position search bar, select, and button in one row */
 .searchFormContainer {

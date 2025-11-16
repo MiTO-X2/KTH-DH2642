@@ -58,7 +58,13 @@ export function SidebarView(props){
                     <a href="#/details" onClick={dishLinkACB}>{dish.title}</a>
                 </td>
                 <td>{dishType(dish)}</td>
-                <td className="alignRight">
+                <td className="alignRight"
+                    title={
+                        `Price for ${props.number} guests: ` +
+                        `${(dish.pricePerServing * props.number).toFixed(2)}\n` +
+                        `(per person: ${dish.pricePerServing.toFixed(2)})`
+                    }
+                >
                     {(dish.pricePerServing * props.number).toFixed(2)}
                 </td>
             </tr>
