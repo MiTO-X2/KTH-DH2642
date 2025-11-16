@@ -1,13 +1,16 @@
 import "/src/teacherFetch.js"; // protection against fetch() in infinite loops
 import { reactive, watch } from "vue";
 import { model } from "/src/DinnerModel.js";
+import { connectToPersistence } from "/src/firestoreModel.js";
 
 // Make the model reactive so Vue tracks property reads/writes
 export const reactiveModel = reactive(model);
 
+// Connect model to firebase persistence
+connectToPersistence(reactiveModel, watch);
+
 // Perform an initial search with default search parameters
 reactiveModel.doSearch({});
-
 
 // ACB1: return the reactive property to watch
 function getCurrentDishIdACB() {
