@@ -11,15 +11,19 @@ function VueRoot(props){
     }
 
     // Once the model is ready, render the full app
-    return (<div>
-                <div><Sidebar model={props.model} /></div>
-                <div>
-                    <Search model={props.model} />
-                    <Details model={props.model} />
-                    <Summary model={props.model} />
-                </div>
+    return (
+        <div class="flexParent">
+            <div class="sidebar">
+                <Sidebar model={props.model} />
             </div>
-           );
+
+            <div class="mainContent">
+                <Search model={props.model} />
+                <Details model={props.model} />
+                <Summary model={props.model} />
+            </div>
+        </div>
+    );
 }
 
 export { VueRoot }
