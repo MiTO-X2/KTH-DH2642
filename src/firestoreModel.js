@@ -21,10 +21,6 @@ export function connectToPersistence(model, watchFunction) {
     // Initially the model is not ready to persist
     model.ready = false;
 
-    function dishToIdCB(dish) {
-        return { id: dish.id };
-    }
-
     // ACB1: return a combination of properties we persist
     function readModelACB() {
         return [
@@ -40,7 +36,7 @@ export function connectToPersistence(model, watchFunction) {
 
         const dataToSave = {
             numberOfGuests: model.numberOfGuests,
-            dishes: model.dishes.map(dishToIdCB),
+            dishes: model.dishes,
             currentDishId: model.currentDishId
         };
 

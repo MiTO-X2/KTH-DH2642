@@ -15,12 +15,12 @@ const pages= {
     "vue":{
         entry: '/src/vuejs/index.jsx',
         title:"DinnerPlanner Vue", 
-        body: '<div id="root"></div>'
+        body: '<meta name="viewport" content="width=device-width,initial-scale=1.0"> <div id="root"></div>'
     },
     "react":{
         entry: '/src/reactjs/index.jsx',
         title:"DinnerPlanner React", 
-        body: '<div id="root"></div>'
+        body: '<meta name="viewport" content="width=device-width,initial-scale=1.0"> <div id="root"></div>'
     },
 }
 // running tests from @iprog/test

@@ -93,9 +93,12 @@
     cursor: pointer;
 }
 
+.summaryButton {
+    margin-left: auto;   /* pushes it to the right inside flex */
+}
+
 /* Results grid box area */
 .searchResultsContainer {
-    border: 2px solid;
     padding: 15px;
     display: flex;
     flex-wrap: wrap;

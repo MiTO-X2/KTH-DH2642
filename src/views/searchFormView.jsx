@@ -41,7 +41,7 @@ export function SearchFormView(props) {
             </select>
 
             <button onClick={handleSearchClickACB} className="searchButton">Search!</button>
-            <button onClick={handleSummaryClickACB} className="searchButton">Summary</button>
+            <button onClick={handleSummaryClickACB} className="searchButton summaryButton">Summary</button>
         </div>
     );
 
