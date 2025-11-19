@@ -1,0 +1,144 @@
+TW1 + TW2 + TW3 Test Results for mfaik
+============================================================
+
+> test
+> vitest --run
+
+
+ RUN  v3.2.4 /Users/ermiaghaffari/Desktop/crisit_job1/HT25-web
+
+  
+                         /\
+                        /  \
+                       / A  \
+                      /------\
+                     /great UX\
+                    /----------\ 
+                   /involve user\
+                  /--------------\	
+                 /    Pass Lab    \
+                /------------------\
+               /  weekly oral exam  \
+              /----------------------\
+             /  understand concepts:  \ 
+            / M, V, P, array rendering \
+           /reactive object, side effect\
+          / custom event, navigation,    \
+         /  promise, race condition, etc  \
+        /----------------------------------\
+       /     User Interface works!          \
+      / -------------------------------------\
+     /     understand your own code...        \
+    /------------------------------------------\
+   / unit tests pass. Not Enough to pass lab... \
+  /______________________________________________\
+
+
+ ✓ node_modules/@iprog/test/test/tw2.2.1.resolvePromise.test.js (4 tests) 158ms
+ ✓ node_modules/@iprog/test/test/tw1.3.summary.web.test.js (4 tests) 73ms
+stdout | node_modules/@iprog/test/test/tw1.4.web.test.js > TW1.4  Handle native events, fire custom events (SidebarView) > click on + or - buttons fire the  onNumberChange custom event with the desired number as parameter
+Minus button clicked. Current number of guests: [33m3[39m
+Plus button clicked. Current number of guests: [33m5[39m
+
+stdout | node_modules/@iprog/test/test/tw1.4.web.test.js > TW1.4  Handle native events, fire custom events (SidebarView) > click on + or - buttons fire the  onNumberChange custom event with the desired number as parameter
+Minus button clicked. Current number of guests: [33m1[39m
+Plus button clicked. Current number of guests: [33m3[39m
+
+stdout | node_modules/@iprog/test/test/tw1.4.web.test.js > TW1.4  Handle native events, fire custom events (SidebarView) > click on dish link fires a custom event and passes the dish object as parameter
+Dish link clicked: Sourdough Starter (id: [33m2[39m ) selected
+
+stdout | node_modules/@iprog/test/test/tw1.4.web.test.js > TW1.4  Handle native events, fire custom events (SidebarView) > click on dish link fires a custom event and passes the dish object as parameter
+Dish link clicked: Baked Brie with Peaches (id: [33m3[39m ) selected
+Dish link clicked: Sourdough Starter (id: [33m2[39m ) selected
+
+ ✓ node_modules/@iprog/test/test/tw1.2.10.reactiveModel.test.js (2 tests | 1 skipped) 201ms
+stdout | node_modules/@iprog/test/test/tw1.4.web.test.js > TW1.4  Handle native events, fire custom events (SidebarView) > click on X button fires a custom event and passes the dish object as parameter
+Remove dish clicked: Sourdough Starter removed
+Dish link clicked: Sourdough Starter (id: [33m2[39m ) selected
+
+stdout | node_modules/@iprog/test/test/tw1.4.web.test.js > TW1.4  Handle native events, fire custom events (SidebarView) > click on X button fires a custom event and passes the dish object as parameter
+Remove dish clicked: Baked Brie with Peaches removed
+Remove dish clicked: Sourdough Starter removed
+Dish link clicked: Baked Brie with Peaches (id: [33m3[39m ) selected
+
+ ✓ node_modules/@iprog/test/test/tw1.4.web.test.js (9 tests) 134ms
+ ✓ node_modules/@iprog/test/test/tw2.2.3.model-setCurrentDish.test.js (5 tests | 1 skipped) 203ms
+ ✓ node_modules/@iprog/test/test/tw1.2.15.bootstrap.web.test.js (2 tests | 1 skipped) 225ms
+ ✓ node_modules/@iprog/test/test/tw2.2.2.model-doSearch.test.js (6 tests | 1 skipped) 636ms
+stdout | node_modules/@iprog/test/test/tw2.4.4.detailsView.web.test.js > TW2.4.4 Free rendering, fire custom events: DetailsView > fires custom event for adding dish to the menu
+Add to menu clicked for dish: Chocolate Ice cream (id: [33m200[39m )
+
+ ✓ node_modules/@iprog/test/test/tw2.4.4.detailsView.web.test.js (3 tests) 114ms
+stdout | node_modules/@iprog/test/test/tw2.4.2.searchFormView.web.test.js > TW2.4.2 rendering recap, fire custom events: SearchFormView > SearchFormView fires custom events on text or type change (send text, type as parameter), and on button press
+Search text changed to: bla2
+Dish type changed to: bla7
+Search button clicked. Triggering search...
+
+ ✓ node_modules/@iprog/test/test/tw2.4.2.searchFormView.web.test.js (4 tests) 111ms
+stdout | node_modules/@iprog/test/test/tw2.4.3.searchResultsView.web.test.js > TW2.4.3 (array) rendering recap, fire custom events: SearchResultsView > Fires custom event on dish click, send search result as parameter
+Search result clicked: Taco Pizza (id: [33m587203[39m )
+
+stdout | node_modules/@iprog/test/test/tw2.4.3.searchResultsView.web.test.js > TW2.4.3 (array) rendering recap, fire custom events: SearchResultsView > Fires custom event on dish click, send search result as parameter
+Search result clicked: Breakfast Pizza (id: [33m559251[39m )
+
+ ✓ node_modules/@iprog/test/test/tw2.4.3.searchResultsView.web.test.js (5 tests) 86ms
+ ✓ node_modules/@iprog/test/test/tw1.2.20-passProps.test.js (18 tests | 9 skipped) 83ms
+ ✓ node_modules/@iprog/test/test/tw1.3.sidebar.web.test.js (2 tests) 90ms
+ ✓ node_modules/@iprog/test/test/tw1.2.30-views.web.test.js (6 tests) 79ms
+ ✓ node_modules/@iprog/test/test/tw3.3.1-routing.web.test.js (2 tests | 1 skipped) 100ms
+stdout | node_modules/@iprog/test/test/tw3.3.2.navigationButtons.web.test.js > TW 3.3.2 navigation buttons > DetailsView dish adding button navigates to 'search' (home)
+Add to menu clicked for dish: Sourdough Starter (id: [33m2[39m )
+
+stdout | node_modules/@iprog/test/test/tw3.3.2.navigationButtons.web.test.js > TW 3.3.2 navigation buttons > SidebarView dish row press should open dish details
+Dish link clicked: Sourdough Starter (id: [33m2[39m ) selected
+
+stdout | node_modules/@iprog/test/test/tw3.3.2.navigationButtons.web.test.js > TW 3.3.2 navigation buttons > SearchResultsView dish press should lead to details
+Search result clicked: Spaghetti Carbonara (id: [33m1[39m )
+
+stdout | node_modules/@iprog/test/test/tw3.3.2.navigationButtons.web.test.js > TW 3.3.2 navigation buttons > SearchFormView button click leads to Summary
+Summary button clicked. Navigating to Summary view.
+
+ ✓ node_modules/@iprog/test/test/tw3.3.2.navigationButtons.web.test.js (6 tests) 83ms
+ ✓ node_modules/@iprog/test/test/tw2.4.1.suspenseView.web.test.js (3 tests) 49ms
+ ✓ node_modules/@iprog/test/test/tw2.3.2-search-passProps.test.js (14 tests | 7 skipped) 38ms
+ ✓ node_modules/@iprog/test/test/tw2.3.2-details-passProps.test.js (12 tests | 6 skipped) 46ms
+ ✓ node_modules/@iprog/test/test/tw3.1.1-firestoreBootstrap.test.js (2 tests | 1 skipped) 52ms
+ ✓ node_modules/@iprog/test/test/tw2.3.1-presenterSuspense.test.js (18 tests | 10 skipped) 40ms
+stdout | node_modules/@iprog/test/test/tw1.5-10.handleCustomEvents.web.test.js
+Minus button clicked. Current number of guests: [33m1[39m
+Plus button clicked. Current number of guests: [33m3[39m
+Remove dish clicked: Sourdough Starter removed
+Dish link clicked: Sourdough Starter (id: [33m2[39m ) selected
+
+ ✓ node_modules/@iprog/test/test/tw1.5-10.handleCustomEvents.web.test.js (6 tests | 3 skipped) 29ms
+ ✓ node_modules/@iprog/test/test/tw1.1.1.model.test.js (3 tests) 20ms
+ ✓ node_modules/@iprog/test/test/tw1.1.3.dishType.test.js (5 tests) 19ms
+ ✓ node_modules/@iprog/test/test/tw2.3.1-root.web.test.js (2 tests | 1 skipped) 32ms
+ ✓ node_modules/@iprog/test/test/tw1.2.25.root.web.test.js (2 tests | 1 skipped) 26ms
+stdout | node_modules/@iprog/test/test/tw2.5.2-search.handleCustomEvents.web.test.js
+Search text changed to: bla2
+Dish type changed to: bla7
+Search button clicked. Triggering search...
+Search result clicked: Taco Pizza (id: [33m587203[39m )
+
+stdout | node_modules/@iprog/test/test/tw2.5.1-details.handleCustomEvents.web.test.js
+Add to menu clicked for dish: Sourdough Starter (id: [33m2[39m )
+
+ ✓ node_modules/@iprog/test/test/tw2.5.2-search.handleCustomEvents.web.test.js (4 tests | 2 skipped) 72ms
+ ✓ node_modules/@iprog/test/test/tw2.5.1-details.handleCustomEvents.web.test.js (2 tests | 1 skipped) 57ms
+ ✓ node_modules/@iprog/test/test/tw3.1.3-rootModelReady.web.test.js (4 tests | 2 skipped) 41ms
+ ✓ node_modules/@iprog/test/test/tw2.1.2.searchDishes.test.js (8 tests) 14ms
+ ✓ node_modules/@iprog/test/test/tw3.1.2-firestoreModel.test.js (4 tests) 11ms
+ ✓ node_modules/@iprog/test/test/tw1.1.2.sortIngredients.test.js (3 tests) 5ms
+ ✓ node_modules/@iprog/test/test/tw2.1.3_4.menuDishDetails.test.js (4 tests) 11ms
+ ✓ node_modules/@iprog/test/test/tw2.1.1.apiConfig.test.js (3 tests) 4ms
+ ✓ node_modules/@iprog/test/test/tw1.1.4.sortDishes.test.js (6 tests) 6ms
+ ✓ node_modules/@iprog/test/test/tw1.1.6.shoppingList.test.js (1 test) 7ms
+ ✓ node_modules/@iprog/test/test/tw1.1.5-menuPrice.test.js (2 tests) 3ms
+ ✓ node_modules/@iprog/test/test/tw3.3.1-vueBootstrapRouter.web.test.js (1 test) 5ms
+
+ Test Files  37 passed (37)
+      Tests  139 passed | 48 skipped (187)
+   Start at  21:50:24
+   Duration  6.33s (transform 920ms, setup 0ms, collect 10.95s, tests 2.96s, environment 13.70s, prepare 4.01s)
+
