@@ -1,6 +1,6 @@
 // initialize Firebase app
 import { initializeApp } from "firebase/app";
-import {getFirestore, doc, setDoc, getDoc} from "firebase/firestore";
+import {getFirestore, doc, setDoc, getDoc, onSnapshot } from "firebase/firestore";
 
 // uncomment the following lines when you have your firebaseConfig. Understand what the lines are doing!
 import {firebaseConfig} from "/src/firebaseConfig.js";
@@ -49,6 +49,18 @@ export function connectToPersistence(model, watchFunction) {
     // Read model from Firestore initially
     const ref = doc(db, COLLECTION, "myDocument");
 
+    function realtimeUpdateACB(snapshot) {
+        const data = snapshot.data?.() ?? {};
+
+        model.ready = false;
+
+        model.numberOfGuests = data.numberOfGuests ?? 2;
+        model.dishes = data.dishes ?? [];
+        model.currentDishId = data.currentDishId ?? null;
+
+        model.ready = true;
+    }
+
     function readFromFirestoreACB(snapshot) {
         const data = snapshot.data?.() ?? {};
 
@@ -63,5 +75,6 @@ export function connectToPersistence(model, watchFunction) {
         console.error("Error reading Firestore:", error);
     }
 
+    onSnapshot(ref, realtimeUpdateACB, errorACB);
     getDoc(ref).then(readFromFirestoreACB).catch(errorACB);
 }
