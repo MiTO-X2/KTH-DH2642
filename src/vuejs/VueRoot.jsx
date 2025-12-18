@@ -14,7 +14,7 @@ function VueRoot(props){
     }
 
     // User is signed out -> show login UI
-    if (props.model.user === null) {
+    if (!props.model.user) {
         return <AuthenticationPresenter model={props.model} />;
     }
 
