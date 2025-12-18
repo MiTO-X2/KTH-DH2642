@@ -14,11 +14,22 @@ export function SidebarView(props){
         props.onNumberChange(props.number + 1); // fire custom event
     }
 
+    function handleLogoutACB() {
+        props.onLogout();
+    }
+
     return (
         <div>
             <button onClick={minusButtonACB} disabled={props.number === 1}>-</button>
             {props.number}
             <button onClick={plusButtonACB}>+</button>
+
+            <button 
+                  style={{ float: "right" }} 
+                  onClick={handleLogoutACB}
+              >
+                  Logout
+              </button>
 
             <table>
                 <tbody>
