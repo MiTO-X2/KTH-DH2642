@@ -30,7 +30,7 @@ export function SearchFormView(props) {
             <input 
                 type="text" 
                 value={props.text || ""}   // fallback to empty string
-                onChange={handleTextChangeACB}
+                onInput={handleTextChangeACB}
                 placeholder="Search..."
                 className="searchInput"
             />

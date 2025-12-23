@@ -25,6 +25,29 @@ function currentDishSideEffectACB() {
 // Watch currentDishId for changes
 watch(getCurrentDishIdACB, currentDishSideEffectACB);
 
+// Search-as-you-type with debouncing
+let searchTimeout = null;
+
+// Watch searchParams deeply (query + type)
+watch(
+    function() {
+        return [reactiveModel.searchParams.query, reactiveModel.searchParams.type];
+    },
+    searchParamsChangedACB
+);
+
+function searchParamsChangedACB() {
+    // Clear previous scheduled search
+    if (searchTimeout) {
+        clearTimeout(searchTimeout);
+    }
+
+    // Schedule a new search after 1 second
+    searchTimeout = setTimeout(function() {
+        console.log("AUTO SEARCH TRIGGERED:", reactiveModel.searchParams);
+        reactiveModel.doSearch(reactiveModel.searchParams);
+    }, 1000);
+}
 
 // ------ for Lab debug purposes ----------
 // making the reactive model available at the browser JavasScript Console
